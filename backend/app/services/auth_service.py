@@ -23,3 +23,13 @@ class AuthService:
         if not user or not verify_password(password, user.password_hash):
             raise InvalidCredentials
         return create_access_token(user.id)
+
+    def seed_admin(self, name: str, email: str, password: str) -> User:
+        email = email.lower()
+        existing = self.users.get_by_email(email)
+        if existing:
+            if existing.role != "admin":
+                raise EmailAlreadyRegistered
+            return existing
+        user = User(name=name, email=email, password_hash=hash_password(password), role="admin")
+        return self.users.add(user)

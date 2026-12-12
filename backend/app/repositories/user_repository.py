@@ -24,3 +24,6 @@ class UserRepository:
             self.session.rollback()
             raise EmailAlreadyRegistered from error
         return user
+
+    def get_by_id(self, user_id: int) -> User | None:
+        return self.session.get(User, user_id)
