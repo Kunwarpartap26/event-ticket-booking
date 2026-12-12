@@ -117,3 +117,13 @@ def test_delete_unknown_event(service):
 def test_rejects_invalid_fields(changes):
     with pytest.raises(ValidationError):
         event_data(**changes)
+
+
+def test_update_does_not_overwrite_seats(service):
+    event = service.create(event_data(seats_available=100))
+    event.seats_available = 90  # 10 booked while the edit form was open
+
+    updated = service.update(event.id, event_data(name="New name", seats_available=100))
+
+    assert updated.name == "New name"
+    assert updated.seats_available == 90
