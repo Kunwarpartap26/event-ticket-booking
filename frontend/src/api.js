@@ -9,6 +9,10 @@ export async function api(path, { method = "GET", body } = {}) {
     body: body && JSON.stringify(body),
   });
   const data = response.status === 204 ? null : await response.json().catch(() => null);
+  if (response.status === 401 && token) {
+    localStorage.removeItem("token");
+    window.location.reload();
+  }
   if (!response.ok) {
     const detail = data?.detail;
     const message = Array.isArray(detail) ? detail.map((e) => e.msg).join(", ") : detail;

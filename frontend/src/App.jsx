@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api.js";
 import AuthForm from "./AuthForm.jsx";
+import Bookings from "./Bookings.jsx";
+import Events from "./Events.jsx";
 
 export default function App() {
   const [user, setUser] = useState(null);
+  const [page, setPage] = useState("Events");
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -19,6 +22,7 @@ export default function App() {
   if (!user) return <AuthForm onLogin={loadUser} />;
 
   return (
+    <>
     <header className="flex items-center justify-between bg-white p-4 shadow">
       <p className="font-bold">Event Tickets</p>
       <p>
@@ -26,5 +30,17 @@ export default function App() {
         <button className="ml-3 text-indigo-600" onClick={logout}>Log out</button>
       </p>
     </header>
+    <main className="mx-auto max-w-5xl p-4">
+      <nav className="mb-4 flex gap-4">
+        {["Events", "My Bookings"].map((name) => (
+          <button key={name} onClick={() => setPage(name)}
+            className={page === name ? "font-bold text-indigo-600" : "text-slate-600"}>
+            {name}
+          </button>
+        ))}
+      </nav>
+      {page === "Events" ? <Events /> : <Bookings />}
+    </main>
+    </>
   );
 }
