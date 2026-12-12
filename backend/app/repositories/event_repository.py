@@ -1,6 +1,6 @@
 from datetime import datetime, time, timezone
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -9,6 +9,10 @@ from app.schemas.event import EventSearch
 
 
 class DuplicateEventCode(Exception):
+    pass
+
+
+class EventHasBookings(Exception):
     pass
 
 
@@ -40,7 +44,28 @@ class EventRepository:
 
     def delete(self, event: Event) -> None:
         self.session.delete(event)
-        self.session.commit()
+        try:
+            self.session.commit()
+        except IntegrityError as error:  # bookings still point to this event
+            self.session.rollback()
+            raise EventHasBookings from error
+
+    def take_seats(self, event_id: int, tickets: int) -> bool:
+        # Check and update in one statement, so two requests cannot both win
+        query = (
+            update(Event)
+            .where(Event.id == event_id, Event.seats_available >= tickets)
+            .values(seats_available=Event.seats_available - tickets)
+        )
+        return self.session.execute(query).rowcount == 1
+
+    def add_seats(self, event_id: int, seats: int) -> None:
+        query = (
+            update(Event)
+            .where(Event.id == event_id)
+            .values(seats_available=Event.seats_available + seats)
+        )
+        self.session.execute(query)
 
     def search(self, now: datetime, filters: EventSearch) -> list[Event]:
         conditions = [Event.starts_at > now]

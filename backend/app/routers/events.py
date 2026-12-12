@@ -4,9 +4,13 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.models.user import User
 from app.repositories.event_repository import EventRepository
 from app.routers.dependencies import get_current_user, require_admin
+from app.routers.bookings import get_booking_service
+from app.schemas.booking import AddSeatsRequest, BookingResponse, BookRequest
 from app.schemas.event import EventRequest, EventResponse, EventSearch
+from app.services.booking_service import BookingService
 from app.services.event_service import EventService
 
 router = APIRouter(prefix="/api/events", tags=["events"])
@@ -47,3 +51,20 @@ def search_events(
     service: EventService = Depends(get_event_service),
 ):
     return service.search(filters)
+
+
+@router.post("/{event_id}/book", response_model=BookingResponse, status_code=201)
+def book_event(
+    event_id: int,
+    data: BookRequest,
+    user: User = Depends(get_current_user),
+    service: BookingService = Depends(get_booking_service),
+):
+    return service.book(user.id, event_id, data.tickets)
+
+
+@router.post("/{event_id}/add-seats", response_model=EventResponse, dependencies=admin_only)
+def add_seats(
+    event_id: int, data: AddSeatsRequest, service: EventService = Depends(get_event_service)
+):
+    return service.add_seats(event_id, data.seats)

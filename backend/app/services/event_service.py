@@ -32,6 +32,11 @@ class EventService:
     def delete(self, event_id: int) -> None:
         self.events.delete(self._get(event_id))
 
+    def add_seats(self, event_id: int, seats: int) -> Event:
+        event = self._get(event_id)
+        self.events.add_seats(event_id, seats)
+        return self.events.save(event)
+
     def _get(self, event_id: int) -> Event:
         event = self.events.get_by_id(event_id)
         if not event:
