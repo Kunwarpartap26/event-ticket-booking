@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+.coverage
+htmlcov/
+.pytest_cache/
+node_modules/
+dist/
