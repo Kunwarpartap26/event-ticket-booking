@@ -37,3 +37,10 @@ def test_login_wrong_password_returns_401(client):
     )
 
     assert response.status_code == 401
+
+
+def test_me_returns_logged_in_user(client, user):
+    response = client.get("/api/auth/me", headers=user)
+
+    assert response.json()["role"] == "user"
+    assert client.get("/api/auth/me").status_code == 401
