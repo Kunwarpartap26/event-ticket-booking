@@ -46,7 +46,8 @@ export default function Admin() {
     const body = {
       ...data,
       starts_at: new Date(data.starts_at).toISOString(),
-      seats_available: Number(data.seats_available),
+      // The API requires this field on update but ignores it
+      seats_available: Number(editing ? editing.seats_available : data.seats_available),
     };
     const path = editing ? `/events/${editing.id}` : "/events";
     const method = editing ? "PUT" : "POST";
@@ -73,7 +74,7 @@ export default function Admin() {
     <div className="space-y-4">
       <form key={editing?.id ?? "new"} onSubmit={save} className="grid gap-3 rounded-2xl bg-white p-5 shadow sm:grid-cols-2">
         <h2 className="font-bold sm:col-span-2">{editing ? `Edit ${editing.name}` : "Add event"}</h2>
-        {fields.map(([name, label, type]) => (
+        {fields.filter(([name]) => !editing || name !== "seats_available").map(([name, label, type]) => (
           <label key={name} className="text-sm">
             {label}
             <input className={`${field} block w-full`} name={name} type={type} required

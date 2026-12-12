@@ -25,7 +25,10 @@ class EventService:
 
     def update(self, event_id: int, data: EventRequest) -> Event:
         event = self._get(event_id)
-        for field, value in self._validated(data, event_id).items():
+        changes = self._validated(data, event_id)
+        # Seats change only through booking, cancelling and add-seats
+        changes.pop("seats_available")
+        for field, value in changes.items():
             setattr(event, field, value)
         return self.events.save(event)
 
