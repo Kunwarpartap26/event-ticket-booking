@@ -2,6 +2,7 @@ import pytest
 from sqlalchemy.orm import Session
 
 from app.core.security import create_access_token
+from app.models.event import Event
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
 
@@ -57,3 +58,62 @@ def test_user_can_list_but_not_create(client, user):
 
 def test_list_requires_login(client):
     assert client.get("/api/events").status_code == 401
+
+
+def add_events(client, admin):
+    jazz = {
+        **EVENT,
+        "code": "JAZZ1",
+        "name": "Jazz Evening",
+        "venue": "Open Air Theatre",
+        "category": "theatre",
+        "starts_at": "2099-03-10T23:30:00Z",
+        "price": "999.00",
+    }
+    for event in (EVENT, jazz):
+        assert client.post("/api/events", json=event, headers=admin).status_code == 201
+
+
+@pytest.mark.parametrize(
+    "params,codes",
+    [
+        ({"name": "rock"}, ["ROCK1"]),
+        ({"venue": "open air"}, ["JAZZ1"]),
+        ({"category": "concert"}, ["ROCK1"]),
+        ({"date_from": "2099-03-10", "date_to": "2099-03-10"}, ["JAZZ1"]),
+        ({"min_price": 499, "max_price": 499}, ["ROCK1"]),
+        ({"name": "jazz", "max_price": 500}, []),
+        ({"name": "%"}, []),
+        ({}, ["ROCK1", "JAZZ1"]),
+    ],
+)
+def test_search_filters(client, admin, params, codes):
+    add_events(client, admin)
+    response = client.get("/api/events/search", params=params, headers=admin)
+
+    assert response.status_code == 200
+    assert [event["code"] for event in response.json()] == codes
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"date_from": "2099-02-01", "date_to": "2099-01-01"},
+        {"min_price": 500, "max_price": 100},
+    ],
+)
+def test_search_rejects_backwards_range(client, user, params):
+    response = client.get("/api/events/search", params=params, headers=user)
+    assert response.status_code == 422
+
+
+def test_search_hides_past_events(client, engine, user):
+    with Session(engine) as session:
+        session.add(Event(**{**EVENT, "starts_at": "2000-01-01T00:00:00Z"}))
+        session.commit()
+
+    assert client.get("/api/events/search", headers=user).json() == []
+
+
+def test_search_requires_login(client):
+    assert client.get("/api/events/search").status_code == 401
