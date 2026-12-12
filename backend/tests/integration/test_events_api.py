@@ -1,10 +1,7 @@
 import pytest
 from sqlalchemy.orm import Session
 
-from app.core.security import create_access_token
 from app.models.event import Event
-from app.repositories.user_repository import UserRepository
-from app.services.auth_service import AuthService
 
 EVENT = {
     "code": "ROCK1",
@@ -15,23 +12,6 @@ EVENT = {
     "price": "499.00",
     "seats_available": 100,
 }
-
-
-def auth_header(engine, create):
-    with Session(engine) as session:
-        service = AuthService(UserRepository(session))
-        user = getattr(service, create)("Test", f"{create}@example.com", "Str0ng@pass")
-        return {"Authorization": f"Bearer {create_access_token(user.id)}"}
-
-
-@pytest.fixture
-def admin(client, engine):
-    return auth_header(engine, "seed_admin")
-
-
-@pytest.fixture
-def user(client, engine):
-    return auth_header(engine, "register")
 
 
 def test_admin_can_create_update_and_delete(client, admin):
