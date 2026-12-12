@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 
 from app.models.event import Event
 from app.repositories.event_repository import DuplicateEventCode
-from app.schemas.event import EventRequest
+from app.schemas.event import EventRequest, EventSearch
 
 
 class EventNotFound(Exception):
@@ -46,3 +46,6 @@ class EventService:
         if existing and existing.id != event_id:
             raise DuplicateEventCode
         return {**data.model_dump(), "code": code}
+
+    def search(self, filters: EventSearch) -> list[Event]:
+        return self.events.search(datetime.now(timezone.utc), filters)
