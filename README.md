@@ -76,6 +76,25 @@ the port and forward it again.
 
 ## Screenshots
 
+Most screenshots were taken at 50% browser zoom to capture the full page. At normal
+zoom the layout looks different and you will need to scroll.
+
+### Normal user
+![Normal user view 1](screenshots/shot5norm.png)
+
+![Normal user view 2](screenshots/shot6norm.png)
+
+![Normal user view 3](screenshots/shot7norm.png)
+
+### Admin
+![Admin view 1](screenshots/shot1.png)
+
+![Admin view 2](screenshots/shot2.png)
+
+![Admin view 3](screenshots/shot3.png)
+
+![Admin view 4](screenshots/shot4.png)
+
 ## My AI Usage
 **Tool:** Claude (Anthropic).
 
