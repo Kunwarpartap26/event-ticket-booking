@@ -23,9 +23,6 @@ export default function Admin() {
   const [events, setEvents] = useState([]);
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState("");
-  const [picked, setPicked] = useState(null);
-
-  useEffect(() => { setPicked(null); }, [editing]);
 
   const load = () => api("/events").then(setEvents).catch((e) => setMessage(e.message));
 
@@ -76,7 +73,7 @@ export default function Admin() {
 
   return (
     <div className="space-y-4">
-      <form key={editing?.id ?? "new"} onSubmit={save} onReset={() => setPicked(null)} className="grid gap-3 rounded-2xl bg-white p-5 shadow sm:grid-cols-2">
+      <form key={editing?.id ?? "new"} onSubmit={save} className="grid gap-3 rounded-2xl bg-white p-5 shadow sm:grid-cols-2">
         <h2 className="text-3xl sm:col-span-2">{editing ? `Edit ${editing.name}` : "Add event"}</h2>
         {fields.filter(([name]) => !editing || name !== "seats_available").map(([name, label, type]) => (
           <label key={name} className="text-sm">
@@ -88,12 +85,11 @@ export default function Admin() {
         ))}
         <label className="text-sm">
           Category
-          <select className={`${field} block w-full`} name="category" onChange={(e) => setPicked(e.target.value)} defaultValue={editing?.category ?? "concert"}>
+          <select className={`${field} block w-full`} name="category" required defaultValue={editing?.category ?? ""}>
+            <option value="" disabled>Choose a category</option>
             {["concert", "conference", "sports", "theatre"].map((c) => <option key={c}>{c}</option>)}
           </select>
         </label>
-        <CategoryArt category={picked ?? editing?.category ?? "concert"}
-          className="h-24 w-24 justify-self-center text-slate-500" />
         <div className="flex gap-3 sm:col-span-2">
           <button className={button}>{editing ? "Update" : "Add"}</button>
           {editing && <button type="button" onClick={() => setEditing(null)}>Stop editing</button>}
@@ -101,9 +97,9 @@ export default function Admin() {
       </form>
       {message && <p role="status" className="rounded-lg bg-indigo-50 p-3">{message}</p>}
       {events.map((event) => (
-        <article key={event.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow relative isolate overflow-hidden">
+        <article key={event.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow relative isolate overflow-hidden pr-24 sm:pr-4">
           <CategoryArt category={event.category}
-            className="absolute right-2 top-1 -z-10 h-20 w-20 text-slate-400 sm:right-1/2" />
+            className="absolute right-2 top-1/2 -translate-y-1/2 -z-10 h-20 w-20 text-slate-400 sm:right-1/2" />
           <p><b>{event.code}</b> · {event.name} · {event.seats_available} seats</p>
           <div className="flex flex-wrap gap-3">
             <form onSubmit={(e) => addSeats(e, event.id)} className="flex gap-2">
@@ -111,7 +107,7 @@ export default function Admin() {
               <button className={button}>Add seats</button>
             </form>
             <button className="text-indigo-600" onClick={() => setEditing(event)}>Edit</button>
-            <button className="text-red-600" onClick={() => remove(event)}>Delete</button>
+            <button className="ml-2 rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700" onClick={() => remove(event)}>Delete</button>
           </div>
         </article>
       ))}

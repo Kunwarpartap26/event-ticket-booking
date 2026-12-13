@@ -25,9 +25,9 @@ export default function Bookings() {
       {error && <p role="alert" className="text-red-600">{error}</p>}
       {bookings?.length === 0 && <p>You have no bookings yet.</p>}
       {bookings?.map((b) => (
-        <article key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow relative isolate overflow-hidden">
+        <article key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow relative isolate overflow-hidden pr-28 sm:pr-5">
           <CategoryArt category={b.event.category}
-            className={`absolute right-2 top-3 -z-10 h-28 w-28 sm:right-36 ${b.status === "confirmed" && new Date(b.event.starts_at) > new Date() ? "text-slate-400" : "text-slate-100"}`} />
+            className={`absolute right-2 top-3 -z-10 h-24 w-24 sm:h-28 sm:w-28 sm:right-36 ${b.status === "confirmed" && new Date(b.event.starts_at) > new Date() ? "text-slate-400" : "text-slate-100"}`} />
           <div>
             <h2 className="text-3xl">{b.event.name}</h2>
             <p className="text-slate-600">{b.event.venue} · {new Date(b.event.starts_at).toLocaleString()}</p>
