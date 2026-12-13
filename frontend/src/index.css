@@ -1,1 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --color-indigo-600: #1420c4;
+  --color-indigo-700: #0d1691;
+  --color-indigo-50: #eaffa6;
+  --color-lime: #ccff00;
+  --radius-lg: 1.5rem;
+}
+
+@layer base {
+  h1, h2 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}

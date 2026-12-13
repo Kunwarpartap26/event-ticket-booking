@@ -26,7 +26,7 @@ export default function Bookings() {
       {bookings?.map((b) => (
         <article key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow">
           <div>
-            <h2 className="font-bold">{b.event.name}</h2>
+            <h2 className="text-3xl">{b.event.name}</h2>
             <p className="text-slate-600">{b.event.venue} · {new Date(b.event.starts_at).toLocaleString()}</p>
             <p>{b.tickets} ticket(s) · ₹{b.total_price} · {b.status}</p>
             <p className="text-sm text-slate-500">Booked {new Date(b.booked_at).toLocaleString()}</p>

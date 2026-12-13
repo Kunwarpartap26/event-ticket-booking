@@ -16,12 +16,15 @@ function EventCard({ event, onBook }) {
   }
 
   return (
-    <article className="flex flex-col gap-2 rounded-2xl bg-white p-5 shadow">
-      <p className="text-xs font-semibold uppercase text-indigo-600">{event.category}</p>
-      <h2 className="text-xl font-bold">{event.name}</h2>
+    <article className="flex flex-col gap-2 rounded-3xl border-2 border-black bg-white p-5">
+      <p className="self-start rounded-full border border-black px-3 py-1 text-sm capitalize">{event.category}</p>
+      <h2 className="text-4xl">{event.name}</h2>
       <p className="text-slate-600">{event.venue}</p>
       <p className="text-slate-600">{new Date(event.starts_at).toLocaleString()}</p>
-      <p>₹{event.price} · {event.seats_available} seats left</p>
+      <div className="my-2 flex items-center justify-between">
+        <span className="rounded-lg bg-lime px-3 py-1 text-xl font-bold">₹{event.price}</span>
+        <span>{event.seats_available} seats left</span>
+      </div>
       <form onSubmit={submit} className="mt-auto flex gap-2">
         <input className={`${field} w-24`} type="number" min="1" max={event.seats_available}
           value={tickets} onChange={(e) => setTickets(e.target.value)}
@@ -64,6 +67,10 @@ export default function Events() {
 
   return (
     <>
+      <section className="mb-6 rounded-3xl bg-indigo-600 p-6 text-white sm:p-10">
+        <h1 className="text-6xl leading-none sm:text-8xl">Find your<br />next night out</h1>
+        <p className="mt-3">Concerts, conferences, sports and theatre.</p>
+      </section>
       <form onSubmit={search} onReset={() => setQuery("")} className="flex flex-wrap items-end gap-2">
         <input className={field} name="name" placeholder="Event name" />
         <input className={field} name="venue" placeholder="Venue" />

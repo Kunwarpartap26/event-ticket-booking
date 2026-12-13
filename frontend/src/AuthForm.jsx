@@ -24,7 +24,7 @@ export default function AuthForm({ onLogin }) {
 
   return (
     <form onSubmit={submit} className="mx-auto mt-16 max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow-lg">
-      <h1 className="text-2xl font-bold">{isNew ? "Create account" : "Welcome back"}</h1>
+      <h1 className="text-5xl">{isNew ? "Create account" : "Welcome back"}</h1>
       {isNew && <input className={input} name="name" placeholder="Name" required />}
       <input className={input} name="email" type="email" placeholder="Email" required />
       <input className={input} name="password" type="password" placeholder="Password" required />

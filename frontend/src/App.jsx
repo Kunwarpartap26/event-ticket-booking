@@ -24,11 +24,11 @@ export default function App() {
 
   return (
     <>
-    <header className="flex items-center justify-between bg-white p-4 shadow">
-      <p className="font-bold">Event Tickets</p>
+    <header className="flex flex-wrap items-center justify-between gap-2 bg-black p-4 text-white">
+      <p className="font-display text-3xl">Event Tickets</p>
       <p>
         {user.name} ({user.role}){" "}
-        <button className="ml-3 text-indigo-600" onClick={logout}>Log out</button>
+        <button className="ml-3 rounded-full bg-lime px-4 py-1 text-black" onClick={logout}>Log out</button>
       </p>
     </header>
     <main className="mx-auto max-w-5xl p-4">
