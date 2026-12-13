@@ -1,0 +1,128 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspaces/event-ticket-booking
+configfile: pytest.ini
+testpaths: backend/tests
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 76 items
+
+backend/tests/integration/test_auth_api.py::test_register_returns_user_without_password PASSED [  1%]
+backend/tests/integration/test_auth_api.py::test_register_duplicate_email_returns_409 PASSED [  2%]
+backend/tests/integration/test_auth_api.py::test_login_returns_bearer_token PASSED [  3%]
+backend/tests/integration/test_auth_api.py::test_login_wrong_password_returns_401 PASSED [  5%]
+backend/tests/integration/test_auth_api.py::test_me_returns_logged_in_user PASSED [  6%]
+backend/tests/integration/test_bookings_api.py::test_book_list_and_cancel PASSED [  7%]
+backend/tests/integration/test_bookings_api.py::test_invalid_ticket_count[0] PASSED [  9%]
+backend/tests/integration/test_bookings_api.py::test_invalid_ticket_count[-1] PASSED [ 10%]
+backend/tests/integration/test_bookings_api.py::test_invalid_ticket_count[1.5] PASSED [ 11%]
+backend/tests/integration/test_bookings_api.py::test_invalid_ticket_count[2.0] PASSED [ 13%]
+backend/tests/integration/test_bookings_api.py::test_invalid_ticket_count[2] PASSED [ 14%]
+backend/tests/integration/test_bookings_api.py::test_invalid_ticket_count[True] PASSED [ 15%]
+backend/tests/integration/test_bookings_api.py::test_invalid_ticket_count[None] PASSED [ 17%]
+backend/tests/integration/test_bookings_api.py::test_add_seats_is_admin_only PASSED [ 18%]
+backend/tests/integration/test_bookings_api.py::test_booked_event_cannot_be_deleted PASSED [ 19%]
+backend/tests/integration/test_bookings_api.py::test_simultaneous_bookings_never_oversell PASSED [ 21%]
+backend/tests/integration/test_events_api.py::test_admin_can_create_update_and_delete PASSED [ 22%]
+backend/tests/integration/test_events_api.py::test_duplicate_code_returns_409 PASSED [ 23%]
+backend/tests/integration/test_events_api.py::test_user_can_list_but_not_create PASSED [ 25%]
+backend/tests/integration/test_events_api.py::test_list_requires_login PASSED [ 26%]
+backend/tests/integration/test_events_api.py::test_search_filters[params0-codes0] PASSED [ 27%]
+backend/tests/integration/test_events_api.py::test_search_filters[params1-codes1] PASSED [ 28%]
+backend/tests/integration/test_events_api.py::test_search_filters[params2-codes2] PASSED [ 30%]
+backend/tests/integration/test_events_api.py::test_search_filters[params3-codes3] PASSED [ 31%]
+backend/tests/integration/test_events_api.py::test_search_filters[params4-codes4] PASSED [ 32%]
+backend/tests/integration/test_events_api.py::test_search_filters[params5-codes5] PASSED [ 34%]
+backend/tests/integration/test_events_api.py::test_search_filters[params6-codes6] PASSED [ 35%]
+backend/tests/integration/test_events_api.py::test_search_filters[params7-codes7] PASSED [ 36%]
+backend/tests/integration/test_events_api.py::test_search_rejects_backwards_range[params0] PASSED [ 38%]
+backend/tests/integration/test_events_api.py::test_search_rejects_backwards_range[params1] PASSED [ 39%]
+backend/tests/integration/test_events_api.py::test_search_hides_past_events PASSED [ 40%]
+backend/tests/integration/test_events_api.py::test_search_requires_login PASSED [ 42%]
+backend/tests/integration/test_health.py::test_health_returns_ok PASSED  [ 43%]
+backend/tests/unit/test_admin_access.py::test_admin_is_allowed PASSED    [ 44%]
+backend/tests/unit/test_admin_access.py::test_normal_user_gets_403 PASSED [ 46%]
+backend/tests/unit/test_admin_access.py::test_missing_token_gets_401 PASSED [ 47%]
+backend/tests/unit/test_admin_access.py::test_invalid_token_gets_401 PASSED [ 48%]
+backend/tests/unit/test_admin_access.py::test_unknown_user_gets_401 PASSED [ 50%]
+backend/tests/unit/test_admin_access.py::test_seeding_twice_creates_one_admin PASSED [ 51%]
+backend/tests/unit/test_admin_access.py::test_seed_does_not_promote_a_normal_user PASSED [ 52%]
+backend/tests/unit/test_auth_service.py::test_register_hashes_password PASSED [ 53%]
+backend/tests/unit/test_auth_service.py::test_register_creates_normal_user PASSED [ 55%]
+backend/tests/unit/test_auth_service.py::test_register_rejects_duplicate_email_ignoring_case PASSED [ 56%]
+backend/tests/unit/test_auth_service.py::test_login_returns_token_valid_for_60_minutes PASSED [ 57%]
+backend/tests/unit/test_auth_service.py::test_login_rejects_bad_credentials[asha@example.com-Wrong@123] PASSED [ 59%]
+backend/tests/unit/test_auth_service.py::test_login_rejects_bad_credentials[nobody@example.com-Str0ng@pass] PASSED [ 60%]
+backend/tests/unit/test_booking_service.py::test_booking_reduces_seats_and_records_details PASSED [ 61%]
+backend/tests/unit/test_booking_service.py::test_total_price_does_not_follow_later_price_changes PASSED [ 63%]
+backend/tests/unit/test_booking_service.py::test_cannot_book_more_than_available PASSED [ 64%]
+backend/tests/unit/test_booking_service.py::test_cannot_book_started_event PASSED [ 65%]
+backend/tests/unit/test_booking_service.py::test_cancel_returns_seats_only_once PASSED [ 67%]
+backend/tests/unit/test_booking_service.py::test_only_owner_can_cancel PASSED [ 68%]
+backend/tests/unit/test_booking_service.py::test_cannot_cancel_after_start PASSED [ 69%]
+backend/tests/unit/test_booking_service.py::test_cancel_unknown_booking PASSED [ 71%]
+backend/tests/unit/test_event_service.py::test_create_uppercases_code PASSED [ 72%]
+backend/tests/unit/test_event_service.py::test_create_rejects_duplicate_code PASSED [ 73%]
+backend/tests/unit/test_event_service.py::test_create_rejects_past_date PASSED [ 75%]
+backend/tests/unit/test_event_service.py::test_list_hides_past_events PASSED [ 76%]
+backend/tests/unit/test_event_service.py::test_update_can_keep_its_own_code PASSED [ 77%]
+backend/tests/unit/test_event_service.py::test_update_rejects_another_events_code PASSED [ 78%]
+backend/tests/unit/test_event_service.py::test_delete_removes_event PASSED [ 80%]
+backend/tests/unit/test_event_service.py::test_delete_unknown_event PASSED [ 81%]
+backend/tests/unit/test_event_service.py::test_rejects_invalid_fields[changes0] PASSED [ 82%]
+backend/tests/unit/test_event_service.py::test_rejects_invalid_fields[changes1] PASSED [ 84%]
+backend/tests/unit/test_event_service.py::test_rejects_invalid_fields[changes2] PASSED [ 85%]
+backend/tests/unit/test_event_service.py::test_rejects_invalid_fields[changes3] PASSED [ 86%]
+backend/tests/unit/test_event_service.py::test_rejects_invalid_fields[changes4] PASSED [ 88%]
+backend/tests/unit/test_event_service.py::test_rejects_invalid_fields[changes5] PASSED [ 89%]
+backend/tests/unit/test_event_service.py::test_update_does_not_overwrite_seats PASSED [ 90%]
+backend/tests/unit/test_password_rules.py::test_accepts_strong_password PASSED [ 92%]
+backend/tests/unit/test_password_rules.py::test_rejects_weak_password[Ab1@xyz] PASSED [ 93%]
+backend/tests/unit/test_password_rules.py::test_rejects_weak_password[STR0NG@PASS] PASSED [ 94%]
+backend/tests/unit/test_password_rules.py::test_rejects_weak_password[str0ng@pass] PASSED [ 96%]
+backend/tests/unit/test_password_rules.py::test_rejects_weak_password[Strong@pass] PASSED [ 97%]
+backend/tests/unit/test_password_rules.py::test_rejects_weak_password[Str0ngpass] PASSED [ 98%]
+backend/tests/unit/test_password_rules.py::test_rejects_weak_password[Aa1@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [100%]
+
+=============================== warnings summary ===============================
+../../home/vscode/.local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/vscode/.local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.11-final-0 _______________
+
+Name                                             Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------------
+backend/app/__init__.py                              0      0   100%
+backend/app/core/__init__.py                         0      0   100%
+backend/app/core/database.py                         9      2    78%   14-15
+backend/app/core/security.py                        20      1    95%   20
+backend/app/main.py                                 17      2    88%   12-13
+backend/app/models/__init__.py                       0      0   100%
+backend/app/models/booking.py                       16      0   100%
+backend/app/models/event.py                         16      0   100%
+backend/app/models/user.py                          10      0   100%
+backend/app/repositories/__init__.py                 0      0   100%
+backend/app/repositories/booking_repository.py      20      0   100%
+backend/app/repositories/event_repository.py        63      3    95%   40-42
+backend/app/repositories/user_repository.py         21      3    86%   23-25
+backend/app/routers/__init__.py                      0      0   100%
+backend/app/routers/auth.py                         26      0   100%
+backend/app/routers/bookings.py                     18      0   100%
+backend/app/routers/dependencies.py                 27      0   100%
+backend/app/routers/errors.py                       11      0   100%
+backend/app/routers/events.py                       37      0   100%
+backend/app/schemas/__init__.py                      0      0   100%
+backend/app/schemas/auth.py                         27      0   100%
+backend/app/schemas/booking.py                      16      0   100%
+backend/app/schemas/event.py                        32      0   100%
+backend/app/seed_admin.py                           14     14     0%   2-23
+backend/app/services/__init__.py                     0      0   100%
+backend/app/services/auth_service.py                28      0   100%
+backend/app/services/booking_service.py             43      1    98%   35
+backend/app/services/event_service.py               43      0   100%
+------------------------------------------------------------------------------
+TOTAL                                              514     26    95%
+======================== 76 passed, 1 warning in 22.12s ========================
