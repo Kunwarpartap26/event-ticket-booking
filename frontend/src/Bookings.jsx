@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api.js";
+import CategoryArt from "./CategoryArt.jsx";
 
 export default function Bookings() {
   const [bookings, setBookings] = useState(null);
@@ -24,7 +25,9 @@ export default function Bookings() {
       {error && <p role="alert" className="text-red-600">{error}</p>}
       {bookings?.length === 0 && <p>You have no bookings yet.</p>}
       {bookings?.map((b) => (
-        <article key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow">
+        <article key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow relative isolate overflow-hidden">
+          <CategoryArt category={b.event.category}
+            className={`absolute right-2 top-3 -z-10 h-28 w-28 sm:right-36 ${b.status === "confirmed" && new Date(b.event.starts_at) > new Date() ? "text-slate-400" : "text-slate-100"}`} />
           <div>
             <h2 className="text-3xl">{b.event.name}</h2>
             <p className="text-slate-600">{b.event.venue} · {new Date(b.event.starts_at).toLocaleString()}</p>

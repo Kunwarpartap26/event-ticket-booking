@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api.js";
+import CategoryArt from "./CategoryArt.jsx";
 
 const field = "rounded-lg border border-slate-300 bg-white p-2";
 const button = "rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white disabled:bg-slate-300";
@@ -16,7 +17,8 @@ function EventCard({ event, onBook }) {
   }
 
   return (
-    <article className="flex flex-col gap-2 rounded-3xl border-2 border-black bg-white p-5">
+    <article className="flex flex-col gap-2 rounded-3xl border-2 border-black bg-white p-5 relative isolate overflow-hidden">
+      <CategoryArt category={event.category} className={`absolute inset-0 -z-10 m-auto h-56 w-56 ${soldOut || started ? "text-slate-200" : "text-slate-400"}`} />
       <p className="self-start rounded-full border border-black px-3 py-1 text-sm capitalize">{event.category}</p>
       <h2 className="text-4xl">{event.name}</h2>
       <p className="text-slate-600">{event.venue}</p>
