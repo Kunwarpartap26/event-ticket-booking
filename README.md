@@ -79,6 +79,9 @@ the port and forward it again.
 Most screenshots were taken at 50% browser zoom to capture the full page. At normal
 zoom the layout looks different and you will need to scroll.
 
+### Registration
+![Registration screen](screenshots/register.png)
+
 ### Normal user
 ![Normal user view 1](screenshots/shot5norm.png)
 
