@@ -118,3 +118,7 @@ No images, logos or text were copied.
 
 **Reflection:**
 TODO
+
+## Port already in use
+If `run.sh` reports that port 8000 or 5173 is in use, stop any servers already
+running (Ctrl+C in their terminals), then run it again.
