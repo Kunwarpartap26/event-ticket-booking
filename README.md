@@ -13,6 +13,13 @@ A full-stack app where users search and book event tickets, and admins manage ev
 ## Architecture
 The backend is layered: routers (HTTP), services (business rules), repositories (database).
 
+## Quick start
+~~~bash
+bash run.sh
+~~~
+Works in GitHub Codespaces. Elsewhere it needs bash, Python 3.12, Node 22 and Docker.
+Demo admin (local use only): `admin@example.com` / `Admin@12345`. Press Ctrl+C to stop.
+
 ## Run in GitHub Codespaces
 Create a codespace. PostgreSQL, Python and Node are set up by the devcontainer.
 
